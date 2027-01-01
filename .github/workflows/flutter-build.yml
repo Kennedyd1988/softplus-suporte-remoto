@@ -344,6 +344,7 @@ jobs:
         mkdir -p ./SignOutput
         mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.exe
     - name: Publicar o programa SOFT+ Suporte Remoto
+      if: env.UPLOAD_ARTIFACT == 'true'   # desmarcado: só monta e testa, sem publicar
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
